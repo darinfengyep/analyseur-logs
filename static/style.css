@@ -1,0 +1,211 @@
+/* ================= GLOBAL ================= */
+
+.fond-application {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ================= CARTE PRINCIPALE ================= */
+
+.carte-principale {
+    max-width: 760px;
+    background-color: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #e2e8f0;
+}
+
+/* ================= EN-TÊTE ================= */
+
+.entete-application {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 20px;
+}
+
+.titre-application {
+    color: #1e3a8a;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.sous-titre-application {
+    color: #64748b;
+    font-size: 1rem;
+}
+
+/* ================= FORMULAIRE ================= */
+
+.zone-erreur {
+    border-radius: 12px;
+}
+
+.etiquette-fichier {
+    color: #334155;
+    font-weight: 600;
+}
+
+.champ-fichier {
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    padding: 12px;
+}
+
+.bouton-analyser {
+    background-color: #3b82f6;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    color: white;
+}
+
+.bouton-analyser:hover {
+    background-color: #2563eb;
+}
+
+/* ================= FOOTER ================= */
+
+.pied-page {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* ================= RESULTATS ================= */
+
+.carte-statique {
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    background-color: #f8fbff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.carte-erreur {
+    background-color: #fef2f2;
+}
+
+.carte-avertissement {
+    background-color: #fff7ed;
+}
+
+.carte-information {
+    background-color: #eff6ff;
+}
+
+.titre-statique {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 12px;
+}
+
+.valeur-statique {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* ================= BLOCS ================= */
+
+.bloc-lignes-critiques {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+}
+
+.titre-section {
+    color: #1e3a8a;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* ================= LISTE ================= */
+
+.liste-critique {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.element-ligne-critique {
+    background-color: #ffffff;
+    color: #334155;
+    border-color: #e2e8f0;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 0.95rem;
+}
+
+/* ================= SCROLL ================= */
+
+.zone-defilement-lignes {
+    max-height: 420px;
+    overflow-y: auto;
+    border-radius: 12px;
+    border: 1px solid #dbe3ec;
+    background-color: #ffffff;
+}
+
+/* ================= BOUTONS ================= */
+
+.bouton-retour {
+    background-color: #64748b;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    color: white;
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.bouton-retour:hover {
+    background-color: #475569;
+    color: white;
+}
+
+.btn-success {
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.resultat-large {
+    max-width: 1400px;
+}
+
+.grand-bloc {
+    min-height: 760px;
+}
+
+.texte-aide {
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.resume-recherche {
+    background-color: #ffffff;
+    border: 1px solid #dbe3ec;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+.liste-resume-recherche {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ligne-resume {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    color: #334155;
+}
+
+.message-attente-recherche {
+    background-color: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    color: #64748b;
+    font-size: 0.95rem;
+}

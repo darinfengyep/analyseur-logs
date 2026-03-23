@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Résultat de l’analyse</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="fond-application">
+
+    <div class="container-fluid py-5 px-3 px-md-4 px-lg-5">
+
+        <div class="carte-principale resultat-large shadow-lg mx-auto p-4 p-md-5">
+
+            <!-- EN-TÊTE -->
+            <div class="entete-application text-center mb-4">
+                <h1 class="titre-application mb-3">Résultat de l’analyse</h1>
+                <p class="sous-titre-application mb-0">
+                    Fichier analysé : <strong>{{ nom_fichier }}</strong>
+                </p>
+            </div>
+
+            <!-- STATISTIQUES GLOBALES -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="carte-statique carte-erreur text-center p-4 h-100">
+                        <h3 class="titre-statique">Erreurs</h3>
+                        <p class="valeur-statique mb-0">{{ nombre_erreurs }}</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="carte-statique carte-avertissement text-center p-4 h-100">
+                        <h3 class="titre-statique">Avertissements</h3>
+                        <p class="valeur-statique mb-0">{{ nombre_avertissements }}</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="carte-statique carte-information text-center p-4 h-100">
+                        <h3 class="titre-statique">Informations</h3>
+                        <p class="valeur-statique mb-0">{{ nombre_informations }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DEUX VUES CÔTE À CÔTE -->
+            <div class="row g-4 align-items-stretch">
+
+                <!-- VUE PAR DÉFAUT -->
+                <div class="col-lg-6 d-flex">
+                    <div class="bloc-lignes-critiques grand-bloc p-4 w-100 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                            <h3 class="titre-section mb-0">Vue par défaut</h3>
+                            <a href="{{ url_for('telecharger_rapport', nom_rapport=nom_rapport_complet) }}"
+                               class="btn btn-success btn-sm">
+                                Télécharger le rapport complet
+                            </a>
+                        </div>
+
+                        <p class="texte-aide mb-3">
+                            Cette vue affiche automatiquement les lignes critiques détectées dans le fichier analysé.
+                        </p>
+
+                        {% if lignes_critiques %}
+                            <div class="zone-defilement-lignes flex-grow-1">
+                                <ul class="list-group liste-critique">
+                                    {% for ligne in lignes_critiques %}
+                                        <li class="list-group-item element-ligne-critique">
+                                            {{ ligne }}
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        {% else %}
+                            <div class="alert alert-success mb-0">
+                                Aucune ligne critique détectée.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- VUE RECHERCHE -->
+                <div class="col-lg-6 d-flex">
+                    <div class="bloc-lignes-critiques grand-bloc p-4 w-100 d-flex flex-column">
+                        <h3 class="titre-section mb-3">Vue recherche</h3>
+
+                        <p class="texte-aide mb-3">
+                            La recherche se fait dans le fichier complet importé, sans remplacer la vue par défaut.
+                        </p>
+
+                        <form method="POST" action="{{ url_for('rechercher') }}" class="mb-4">
+                            <input type="hidden" name="nom_fichier" value="{{ nom_fichier }}">
+
+                            <div class="mb-3">
+                                <label for="mot_cle" class="form-label etiquette-fichier">
+                                    Mot-clé
+                                </label>
+                                <input
+                                    type="text"
+                                    id="mot_cle"
+                                    name="mot_cle"
+                                    class="form-control champ-fichier"
+                                    placeholder="Ex : timeout, database, ERROR, INFO..."
+                                    value="{{ mot_cle if mot_cle else '' }}"
+                                >
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn bouton-analyser">
+                                    Rechercher
+                                </button>
+                            </div>
+                        </form>
+
+                        {% if mode_recherche %}
+                            <div class="resume-recherche mb-3">
+                                <p class="mb-2"><strong>Mot-clé recherché :</strong> {{ mot_cle }}</p>
+                                <p class="mb-3"><strong>Nombre de lignes trouvées :</strong> {{ nombre_resultats_recherche }}</p>
+
+                                <div class="liste-resume-recherche">
+                                    <div class="ligne-resume">
+                                        <span>Erreurs</span>
+                                        <strong>{{ nombre_erreurs_recherche }}</strong>
+                                    </div>
+                                    <div class="ligne-resume">
+                                        <span>Avertissements</span>
+                                        <strong>{{ nombre_avertissements_recherche }}</strong>
+                                    </div>
+                                    <div class="ligne-resume">
+                                        <span>Informations</span>
+                                        <strong>{{ nombre_informations_recherche }}</strong>
+                                    </div>
+                                    <div class="ligne-resume">
+                                        <span>Autres</span>
+                                        <strong>{{ nombre_autres_recherche }}</strong>
+                                    </div>
+                                </div>
+
+                                <div class="text-end mt-3">
+                                    <a href="{{ url_for('telecharger_rapport', nom_rapport=nom_rapport_recherche) }}"
+                                       class="btn btn-primary btn-sm">
+                                        Télécharger le rapport filtré
+                                    </a>
+                                </div>
+                            </div>
+
+                            {% if lignes_recherche %}
+                                <div class="zone-defilement-lignes flex-grow-1">
+                                    <ul class="list-group liste-critique">
+                                        {% for ligne in lignes_recherche %}
+                                            <li class="list-group-item element-ligne-critique">
+                                                {{ ligne }}
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            {% else %}
+                                <div class="alert alert-warning mb-0">
+                                    Aucune ligne ne correspond au mot-clé recherché.
+                                </div>
+                            {% endif %}
+                        {% else %}
+                            <div class="message-attente-recherche">
+                                Lancez une recherche pour afficher ici les résultats filtrés, tout en conservant la vue par défaut à gauche.
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- BOUTON RETOUR -->
+            <div class="text-center mt-4">
+                <a href="{{ url_for('accueil') }}" class="btn bouton-retour btn-lg">
+                    Analyser un autre fichier
+                </a>
+            </div>
+
+        </div>
+
+        <footer class="pied-page text-center mt-4">
+            <p class="mb-0">Outil d’analyse de journaux — Made 2025 — F. Darin</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

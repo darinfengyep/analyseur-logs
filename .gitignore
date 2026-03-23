@@ -1,0 +1,7 @@
+televersements/
+Rapports/
+__pycache__/
+*.pyc
+.env
+venv/
+.idea/
